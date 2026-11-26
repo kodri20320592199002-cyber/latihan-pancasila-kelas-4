@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal Interaktif - Pendidikan Pancasila Kelas IV</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #1e6091;
+    --primary-dark: #16476c;
+    --accent: #2a9d8f;
+    --warn: #e9c46a;
+    --danger: #e63946;
+    --success: #2b9348;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+  }
+
+  .header p {
+    margin: 0;
+    opacity: 0.95;
+    font-size: 0.96rem;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 96, 145, 0.14);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s, background-color 0.2s, opacity 0.2s;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .btn-danger-outline {
+    background: #fff5f5;
+    color: var(--danger);
+    border: 1.5px solid #fecaca;
+  }
+
+  .student-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #eef6ff;
+    border: 1px solid #bfdbfe;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  .progress-wrap {
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+
+  .nav-btn {
+    padding: 8px 0;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .nav-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .nav-btn.done-correct {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  .nav-btn.done-wrong {
+    border-color: var(--danger);
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    white-space: pre-line;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .option-item:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .option-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .bank-box {
+    background: #f8fafc;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .bank-box strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+  }
+
+  .bank-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 6px 14px;
+    font-size: 0.94rem;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 15px 17px;
+    border-radius: 12px;
+    border-left: 5px solid transparent;
+  }
+
+  .feedback.correct {
+    background: #ecfdf5;
+    border-left-color: var(--success);
+    color: #064e3b;
+  }
+
+  .feedback.wrong {
+    background: #fef2f2;
+    border-left-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .feedback.info {
+    background: #eff6ff;
+    border-left-color: var(--primary);
+    color: #1e3a8a;
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .actions-left,
+  .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .score-box {
+    text-align: center;
+    padding: 20px;
+    border-radius: 14px;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    margin-bottom: 20px;
+  }
+
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fafafa;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .badge-ok {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .badge-no {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .err-msg {
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+    }
+    .card {
+      box-shadow: none;
+      border: 1px solid #ddd;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Latihan Soal Interaktif Pendidikan Pancasila</h1>
+    <p>Kelas IV (Empat) • Asesmen Sumatif Akhir Semester (35 Soal Lengkap: I–V)</p>
+  </div>
+
+  <!-- Halaman Identitas Siswa -->
+  <div id="setup-card" class="card">
+    <h2 style="margin-top:0;">Identitas Siswa</h2>
+    <p style="color:var(--muted); margin-top:-6px;">Isi nama lengkap dan kelas terlebih dahulu sebelum mulai mengerjakan soal.</p>
+    <form id="identity-form">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="student-name">Nama Lengkap Siswa *</label>
+          <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzi" required>
+        </div>
+        <div class="form-group">
+          <label for="student-class">Kelas *</label>
+          <select id="student-class" required>
+            <option value="">-- Pilih Kelas --</option>
+            <option value="IV A">Kelas IV A</option>
+            <option value="IV B">Kelas IV B</option>
+            <option value="IV C">Kelas IV C</option>
+            <option value="IV D">Kelas IV D</option>
+            <option value="IV (Empat)">Kelas IV (Empat)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="student-absen">Nomor Absen (Opsional)</label>
+          <input type="text" id="student-absen" placeholder="Contoh: 12">
+        </div>
+      </div>
+      <div id="setup-error" class="err-msg hidden"></div>
+      <div style="margin-top:18px;">
+        <button type="submit" class="btn btn-primary">Mulai Latihan Soal (35 Soal)</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Area Latihan Soal -->
+  <div id="quiz-area" class="hidden">
+    <div class="student-bar">
+      <div>
+        <strong>Nama:</strong> <span id="disp-name"></span> &nbsp;|&nbsp;
+        <strong>Kelas:</strong> <span id="disp-class"></span>
+        <span id="disp-absen-wrap"> &nbsp;|&nbsp; <strong>No. Absen:</strong> <span id="disp-absen"></span></span>
+      </div>
+      <button type="button" id="btn-change-identity" class="btn btn-outline no-print" style="padding:6px 12px; font-size:0.85rem;">Ubah Identitas</button>
+    </div>
+
+    <div class="card no-print">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-text">Terjawab: 0 dari 35 soal</span>
+          <span id="score-live">Skor Sementara: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="nav-grid" class="nav-grid"></div>
+    </div>
+
+    <div id="question-card" class="card">
+      <div id="q-section" class="section-tag"></div>
+      <div id="q-text" class="question-text"></div>
+      <div id="q-bank" class="bank-box hidden"></div>
+      <div id="q-input-area"></div>
+      <div id="q-error" class="err-msg hidden"></div>
+      <div id="q-feedback" class="feedback hidden"></div>
+
+      <div class="actions-row no-print">
+        <div class="actions-left">
+          <button type="button" id="btn-prev" class="btn btn-outline">&larr; Sebelumnya</button>
+          <button type="button" id="btn-next" class="btn btn-outline">Berikutnya &rarr;</button>
+        </div>
+        <div class="actions-right">
+          <button type="button" id="btn-check" class="btn btn-accent">Periksa Jawaban</button>
+          <button type="button" id="btn-finish" class="btn btn-primary">Selesai &amp; Lihat Nilai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Halaman Rekap Hasil -->
+  <div id="result-area" class="card hidden">
+    <h2 style="margin-top:0;">Rekap Hasil Latihan Soal</h2>
+    <div id="result-identity" style="margin-bottom:14px; font-size:0.98rem;"></div>
+    <div class="score-box">
+      <div style="font-size:0.95rem; color:var(--muted); font-weight:600;">Nilai Akhir (Skala 100)</div>
+      <div id="final-score" class="score-big">0</div>
+      <div id="final-summary" style="margin-top:6px; font-weight:600;"></div>
+    </div>
+    <div id="review-list"></div>
+    <div class="actions-row no-print">
+      <button type="button" id="btn-back-quiz" class="btn btn-outline">&larr; Kembali ke Soal</button>
+      <div class="actions-right">
+        <button type="button" id="btn-print" class="btn btn-accent">Cetak / Simpan PDF</button>
+        <button type="button" id="btn-restart" class="btn btn-danger-outline">Ulangi dari Awal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // Bagian I: Pilihan Ganda (1-15)
+  {
+    num: 1,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Pada hari Minggu, warga di lingkungan rumah Farhan mengadakan kerja bakti. Saat sedang bekerja, Farhan melihat Pak Hasan yang sudah lanjut usia kesulitan mengangkat karung berisi sampah. Teman Farhan mengajak untuk terus bekerja karena tugas mereka belum selesai.
+
+Jika kamu menjadi Farhan, tindakan yang paling tepat adalah ....",
+    options: [
+      { key: "A", label: "A. membiarkan Pak Hasan karena setiap orang harus mengerjakan tugasnya sendiri" },
+      { key: "B", label: "B. menyuruh teman lain membantu Pak Hasan" },
+      { key: "C", label: "C. membantu Pak Hasan terlebih dahulu, kemudian melanjutkan kerja bakti" },
+      { key: "D", label: "D. pulang karena pekerjaan menjadi lebih lama" }
+    ],
+    answer: "C",
+    explanation: "Membantu orang lanjut usia yang kesulitan saat kerja bakti menunjukkan sikap peduli dan tolong-menolong sesuai nilai kemanusiaan dan persatuan."
+  },
+  {
+    num: 2,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Ketika memilih ketua kelompok, Fajar ingin menunjuk dirinya sendiri. Namun, teman-temannya mengusulkan agar pemilihan dilakukan melalui musyawarah. Fajar akhirnya menerima usulan tersebut.
+Sikap Fajar mencerminkan penerapan sila ke-....",
+    options: [
+      { key: "A", label: "A. pertama" },
+      { key: "B", label: "B. kedua" },
+      { key: "C", label: "C. ketiga" },
+      { key: "D", label: "D. keempat" }
+    ],
+    answer: "D",
+    explanation: "Sila keempat Pancasila menekankan musyawarah untuk mufakat serta menghargai usulan bersama dalam mengambil keputusan."
+  },
+  {
+    num: 3,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Di kampung Beni, warga sepakat membuat jadwal ronda malam. Ayah Beni mendapat jadwal ronda. Beni membantu menyiapkan minuman untuk ayahnya dan memahami bahwa kegiatan tersebut dilakukan untuk keamanan bersama.
+Nilai Pancasila dari tokoh Beni adalah ....",
+    options: [
+      { key: "A", label: "A. menghindari tanggung jawab masyarakat" },
+      { key: "B", label: "B. menjaga keamanan tanggung jawab bersama" },
+      { key: "C", label: "C. membiarkan keamanan menjadi tugas orang lain" },
+      { key: "D", label: "D. hanya memikirkan keluarga sendiri" }
+    ],
+    answer: "B",
+    explanation: "Ronda malam dan dukungan Beni menunjukkan kepedulian dalam menjaga keamanan lingkungan sebagai tanggung jawab bersama."
+  },
+  {
+    num: 4,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Ketika membagi tugas piket, setiap siswa mendapat tugas sesuai kemampuan mereka. Tidak ada siswa yang diberi tugas terlalu berat.
+Pernyataan yang paling tepat untuk menjelaskan makna sila kelima berdasarkan ilustrasi tersebut adalah ....",
+    options: [
+      { key: "A", label: "A. tugas harus diberikan kepada siswa yang paling rajin saja" },
+      { key: "B", label: "B. siswa yang kuat harus mengerjakan semua tugas" },
+      { key: "C", label: "C. setiap siswa mengerjakan tugas sesuai kemampuan dan pembagian tugas yang telah disepakati" },
+      { key: "D", label: "D. setiap orang harus mendapatkan perlakuan yang adil" }
+    ],
+    answer: "D",
+    explanation: "Sila kelima Pancasila mengandung nilai keadilan sosial, yaitu setiap orang berhak mendapatkan perlakuan yang adil sesuai porsi dan kemampuannya."
+  },
+  {
+    num: 5,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Ketika makan malam bersama keluarga, Fina izin menyampaikan usulan tentang menu makanan untuk besok. Ayah mempersilakan Fina berbicara dan seluruh keluarga mendengarkannya.
+Sikap keluarga Fina menunjukkan bahwa anak memiliki hak ....",
+    options: [
+      { key: "A", label: "A. untuk memaksakan pendapat" },
+      { key: "B", label: "B. untuk menentukan menu keluarga" },
+      { key: "C", label: "C. untuk didengar dan menyampaikan pendapat dengan sopan" },
+      { key: "D", label: "D. untuk tidak menghargai pendapat anggota keluarga rumah" }
+    ],
+    answer: "C",
+    explanation: "Di lingkungan keluarga, anak memiliki hak untuk menyampaikan pendapat secara sopan serta didengarkan oleh anggota keluarga."
+  },
+  {
+    num: 6,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Ketika di perpustakaan Rani dan teman-teman tanpa sengaja berbicara dengan keras, sehingga mengganggu pengunjung lainnya. Petugas perpustakaan kemudian mengingatkan Rani.
+Kewajiban Rani yang seharusnya dilakukan adalah ....",
+    options: [
+      { key: "A", label: "A. berbicara keras agar didengar semua orang" },
+      { key: "B", label: "B. meninggalkan perpustakaan tanpa izin" },
+      { key: "C", label: "C. menjaga ketenangan agar tidak mengganggu pembaca lain" },
+      { key: "D", label: "D. mengajak teman bermain di perpustakaan" }
+    ],
+    answer: "C",
+    explanation: "Salah satu kewajiban utama di perpustakaan adalah menjaga ketenangan dan ketertiban agar pengunjung lain dapat membaca dengan nyaman."
+  },
+  {
+    num: 7,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Ani ingin menonton televisi setelah pulang sekolah. Namun, ia masih memiliki tugas yang harus diselesaikan. Ia memilih mengerjakan tugas terlebih dahulu, kemudian menonton televisi setelah mendapat izin orang tua.
+Sikap Ani menunjukkan ....",
+    options: [
+      { key: "A", label: "A. tidak memiliki hak untuk menonton televisi" },
+      { key: "B", label: "B. hanya menjalankan hak" },
+      { key: "C", label: "C. hanya menjalankan kewajiban" },
+      { key: "D", label: "D. menjalankan kewajiban sebelum menggunakan hak" }
+    ],
+    answer: "D",
+    explanation: "Menyelesaikan tugas sekolah terlebih dahulu sebelum bermain atau menonton televisi adalah contoh mendahulukan kewajiban sebelum menuntut hak."
+  },
+  {
+    num: 8,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Guru memberikan kesempatan kepada semua siswa untuk menyampaikan pendapat dalam diskusi. Ketika Siti menyampaikan pendapat, Beni mendengarkannya sampai selesai dan tidak mengejek.
+Sikap yang menunjukkan hak dan kewajiban siswa adalah ....",
+    options: [
+      { key: "A", label: "A. Siti memiliki hak menyampaikan pendapat" },
+      { key: "B", label: "B. Beni memiliki kewajiban menghargai pendapat teman" },
+      { key: "C", label: "C. Beni berhak memaksakan pendapatnya" },
+      { key: "D", label: "D. Siti menyampaikan semua pendapatnya tanpa berpikir" }
+    ],
+    answer: "B",
+    explanation: "Saat teman berpendapat dalam diskusi, setiap siswa berkewajiban mendengarkan dengan baik dan menghargai pendapat tersebut."
+  },
+  {
+    num: 9,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Maya mempunyai teman yang berbeda suku. Saat beberapa anak mengejek temannya karena logat bicaranya, Maya menegur mereka dan mengajak semua teman untuk saling menghormati.
+Tindakan Maya menunjukkan ....",
+    options: [
+      { key: "A", label: "A. sikap membela teman hanya karena satu kelompok" },
+      { key: "B", label: "B. sikap menjauhi teman yang berbeda suku" },
+      { key: "C", label: "C. bertengkar dengan teman yang tidak sama" },
+      { key: "D", label: "D. menghargai perbedaan dan menjaga persatuan" }
+    ],
+    answer: "D",
+    explanation: "Menegur ejekan atas perbedaan logat/suku dan mengajak saling menghormati mencerminkan sikap menghargai keberagaman serta menjaga persatuan."
+  },
+  {
+    num: 10,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Dandi dan teman-temannya saling membantu, menghormati satu sama lain, dan ikut serta dalam kegiatan gotong royong membersihkan lingkungan perumahan, meskipun dari daerah yang berbeda.
+Sikap mereka termasuk usaha menjaga ....",
+    options: [
+      { key: "A", label: "A. persaingan antar teman" },
+      { key: "B", label: "B. konflik yang tidak berujung" },
+      { key: "C", label: "C. persatuan dan kesatuan" },
+      { key: "D", label: "D. perpecahan kelompok" }
+    ],
+    answer: "C",
+    explanation: "Bekerja sama, saling membantu, dan menghormati meski berasal dari daerah berbeda memperkuat persatuan dan kesatuan."
+  },
+  {
+    num: 11,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Di kelas IV terdapat siswa yang berasal dari Papua. Saat kerja kelompok, Raka mengejek cara bicara Beni karena berbeda dengan logat bicaranya. Beni menjadi malu dan tidak mau berbicara lagi.
+Jika kamu menjadi anggota kelompok tersebut, tindakan yang paling tepat adalah ....",
+    options: [
+      { key: "A", label: "A. meminta Beni berbicara dengan cara seperti teman-temannya" },
+      { key: "B", label: "B. membiarkan meraka karena hanya bercanda" },
+      { key: "C", label: "C. ikut menertawakan agar suasana menjadi ramai" },
+      { key: "D", label: "D. menasihati raka dengan baik dan mengajak Beni tetap percaya diri" }
+    ],
+    answer: "D",
+    explanation: "Sikap yang bijak adalah menasihati Raka dengan baik agar tidak mengejek serta mendukung Beni agar tetap percaya diri."
+  },
+  {
+    num: 12,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Dina mempunyai teman baru dari Banten. Temannya menggunakan bahasa Sunda ketika berbicara dengan keluarganya. Dina merasa tertarik dan meminta temannya mengajarkan beberapa kata sederhana dalam bahasa Sunda.
+Sikap Dina menunjukkan ....",
+    options: [
+      { key: "A", label: "A. sikap menghargai bahasa daerah milik teman" },
+      { key: "B", label: "B. Indonesia memiliki beragam bahasa" },
+      { key: "C", label: "C. rasa ingin mengenal keberagaman budaya indonesia" },
+      { key: "D", label: "D. hanya bahasa Indonesia yang boleh digunakan di sekolah" }
+    ],
+    answer: "C",
+    explanation: "Tertarik belajar kosakata bahasa daerah teman menunjukkan rasa ingin tahu dan antusiasme mengenal keberagaman budaya Indonesia."
+  },
+  {
+    num: 13,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Ani bertanya kepada gurunya, "Mengapa kita sebagai siswa perlu mengenal lembaga pemerintah?"
+Guru menjelaskan bahwa dengan mengenal lembaga pemerintah, siswa dapat memahami siapa yang bertugas mengatur negara dan memberikan pelayanan kepada masyarakat.
+Berdasarkan cerita tersebut, kesimpulan yang paling tepat adalah ....",
+    options: [
+      { key: "A", label: "A. mengenal lembaga pemerintah membantu kita memahami kehidupan bernegara" },
+      { key: "B", label: "B. lembaga pemerintah hanya perlu diketahui oleh orang dewasa" },
+      { key: "C", label: "C. semua lembaga pemerintah mempunyai tugas yang sama" },
+      { key: "D", label: "D. siswa tidak perlu peduli terhadap pemerintahan" }
+    ],
+    answer: "A",
+    explanation: "Mengenal lembaga pemerintah membantu siswa memahami aturan, tugas penyelenggara negara, dan pelayanan publik dalam kehidupan bernegara."
+  },
+  {
+    num: 14,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Mengetahui desa/kelurahan dan kecamatan dapat membantu seseorang mengenal lingkungan serta pemerintahan di sekitarnya.
+Manfaat mengetahui wilayah desa/kelurahan dan kecamatan adalah ....",
+    options: [
+      { key: "A", label: "A. menumbuhkan kepedulian terhadap salah satu desa" },
+      { key: "B", label: "B. membuat kita boleh merendahkan wilayah lain" },
+      { key: "C", label: "C. mengatur dan membantu desa yang di pilihan" },
+      { key: "D", label: "D. mengenal wilayah tempat tinggal dengan lebih baik" }
+    ],
+    answer: "D",
+    explanation: "Mengenal wilayah desa/kelurahan dan kecamatan membantu warga memahami lingkungan tempat tinggal serta alur pelayanan pemerintahan setempat."
+  },
+  {
+    num: 15,
+    part: "Bagian I • Pilihan Ganda",
+    type: "mc",
+    text: "Lembaga pemerintah adalah sekelompok orang yang bertugas membuat aturan dan membantu menyelesaikan masalah warga, juga menjaga lingkungan agar tetap aman dan nyaman untuk warga.
+Aturan pemerintah penting bagi warga supaya ....",
+    options: [
+      { key: "A", label: "A. warga bebas melakukan apa saja tanpa aturan" },
+      { key: "B", label: "B. warga hidup damai bersama" },
+      { key: "C", label: "C. sebagian warga yang senang" },
+      { key: "D", label: "D. warga tidak perlu tolong-menolong satu sama lain" }
+    ],
+    answer: "B",
+    explanation: "Aturan dibuat untuk menciptakan ketertiban, keamanan, dan kerukunan sehingga warga dapat hidup damai bersama."
+  },
+
+  // Bagian II: Benar - Salah (16-20)
+  {
+    num: 16,
+    part: "Bagian II • Benar (B) atau Salah (S)",
+    type: "bs",
+    text: "Ketika terjadi perselisihan antarwarga, Pak Budi mengajak kedua pihak duduk bersama untuk bermusyawarah dan mencari solusi yang adil. Sikap Pak Budi merupakan penerapan sila keempat dan kelima Pancasila.",
+    options: [
+      { key: "B", label: "B — Benar" },
+      { key: "S", label: "S — Salah" }
+    ],
+    answer: "B",
+    explanation: "Benar. Bermusyawarah mencerminkan sila ke-4, sedangkan mencari solusi yang adil mencerminkan sila ke-5."
+  },
+  {
+    num: 17,
+    part: "Bagian II • Benar (B) atau Salah (S)",
+    type: "bs",
+    text: "Lina mengatakan bahwa lambang pohon beringin pada Pancasila berarti setiap warga negara harus hidup sendiri-sendiri dan tidak perlu menjaga persatuan.",
+    options: [
+      { key: "B", label: "B — Benar" },
+      { key: "S", label: "S — Salah" }
+    ],
+    answer: "S",
+    explanation: "Salah. Lambang pohon beringin melambangkan sila ke-3 (Persatuan Indonesia), yang mengajak kita bersatu dan saling mengayomi, bukan hidup sendiri-sendiri."
+  },
+  {
+    num: 18,
+    part: "Bagian II • Benar (B) atau Salah (S)",
+    type: "bs",
+    text: "Sebelum makan MBG, siswa mencuci tangan dan berdoa. Setelah itu mereka makan dengan tertib dan menjaga kebersihan tempat makan.",
+    options: [
+      { key: "B", label: "B — Benar" },
+      { key: "S", label: "S — Salah" }
+    ],
+    answer: "B",
+    explanation: "Benar. Mencuci tangan, berdoa, makan dengan tertib, dan menjaga kebersihan adalah kebiasaan baik yang menjaga kesehatan dan ketertiban."
+  },
+  {
+    num: 19,
+    part: "Bagian II • Benar (B) atau Salah (S)",
+    type: "bs",
+    text: "Ketika pentas budaya Fina menertawakan tarian kelompok lain karena gerakannnya berbeda dengan tarian daerahnya.
+Sikap Fina merupakan cara menghargai keragaman budaya dan menunjukkan cinta sesama.",
+    options: [
+      { key: "B", label: "B — Benar" },
+      { key: "S", label: "S — Salah" }
+    ],
+    answer: "S",
+    explanation: "Salah. Menertawakan tarian daerah lain justru tidak menghargai keberagaman budaya."
+  },
+  {
+    num: 20,
+    part: "Bagian II • Benar (B) atau Salah (S)",
+    type: "bs",
+    text: "Seorang lurah mengetahui taman desa rusak dan penuh sampah. Ia membiarkannya karena menurutnya kebersihan taman desa bukan urusan pemerintah kelurahan.",
+    options: [
+      { key: "B", label: "B — Benar" },
+      { key: "S", label: "S — Salah" }
+    ],
+    answer: "S",
+    explanation: "Salah. Menjaga ketertiban, fasilitas umum, dan kebersihan lingkungan wilayah merupakan bagian dari perhatian dan pelayanan pemerintah setempat bersama warga."
+  },
+
+  // Bagian III: Menjodohkan Huruf (21-25)
+  {
+    num: 21,
+    part: "Bagian III • Pilih Huruf Jawaban di Kotak",
+    type: "match",
+    text: "Membantu tetangga yang terkena musibah merupakan penerapan sila ke-... Pancasila.",
+    answer: "E",
+    accepted: ["E"],
+    explanation: "Jawaban yang tepat adalah E (dua). Membantu sesama yang terkena musibah merupakan pengamalan sila kedua Pancasila."
+  },
+  {
+    num: 22,
+    part: "Bagian III • Pilih Huruf Jawaban di Kotak",
+    type: "match",
+    text: "Setelah menerima makanan MBG, Risa makan secukupnya dan tidak membuang makanan. Ia juga membuang bungkus makanan pada tempat sampah. Sikap Risa merupakan ... terhadap makanan dan lingkungan.",
+    answer: "D",
+    accepted: ["D"],
+    explanation: "Jawaban yang tepat adalah D (kewajiban). Menghabiskan makanan secukupnya dan membuang sampah pada tempatnya adalah kewajiban kita."
+  },
+  {
+    num: 23,
+    part: "Bagian III • Pilih Huruf Jawaban di Kotak",
+    type: "match",
+    text: "Saat perayaan Hari kartini di sekolah, siswa menampilkan Baju Ulee Balang dari Provinsi Aceh, Kebaya dan Beskap dari Jawa Tengah dan Baju Cele dari Maluku. Contoh tersebut menunjukkan keragaman ....",
+    answer: "C",
+    accepted: ["C"],
+    explanation: "Jawaban yang tepat adalah C (budaya/baju adat). Pakaian adat dari berbagai daerah merupakan bagian dari keragaman budaya."
+  },
+  {
+    num: 24,
+    part: "Bagian III • Pilih Huruf Jawaban di Kotak",
+    type: "match",
+    text: "Siapakah pemimpin pemerintahan di tingkat kecamatan ....",
+    answer: "A",
+    accepted: ["A"],
+    explanation: "Jawaban yang tepat adalah A (camat). Pemimpin pemerintahan di tingkat kecamatan adalah camat."
+  },
+  {
+    num: 25,
+    part: "Bagian III • Pilih Huruf Jawaban di Kotak",
+    type: "match",
+    text: "Pak Ahmad membantu kepala desa mengurus administrasi dan surat-menyurat di kantor desa. Ia juga melayani masyarakat yang membutuhkan surat keterangan. Pak Ahmad merupakan anggota perangkat desa yang disebut ....",
+    answer: "B",
+    accepted: ["B"],
+    explanation: "Jawaban yang tepat adalah B (Sekretaris Desa). Urusan administrasi, tata usaha, dan surat-menyurat di desa ditangani oleh Sekretaris Desa (Carik)."
+  },
+
+  // Bagian IV: Isian Singkat (26-30)
+  {
+    num: 26,
+    part: "Bagian IV • Isian Singkat",
+    type: "short",
+    text: "Ketika menentukan ketua kelompok, siswa kelas IV berdiskusi dan mendengarkan pendapat semua anggota. Setelah mencapai kesepakatan, mereka menerima keputusan bersama. Sikap tersebut mencerminkan pengamalan sila ke-... Pancasila.",
+    answer: "keempat (4)",
+    accepted: ["keempat", "4", "ke-4", "ke 4", "empat"],
+    explanation: "Musyawarah untuk mencapai kesepakatan bersama merupakan pengamalan sila ke-4 (keempat) Pancasila."
+  },
+  {
+    num: 27,
+    part: "Bagian IV • Isian Singkat",
+    type: "short",
+    text: "Warga desa mengadakan kerja bakti membersihkan selokan. Meskipun sedang bermain, Rio menghentikan permainannya dan ikut membantu membersihkan selokan.
+Cara Rio melaksanakan kewajibannya sebagai anggota masyarakat dalam ilustrasi adalah ....",
+    answer: "menghentikan permainan dan ikut kerja bakti / peduli serta ikut berpartisipasi dalam kerja bakti",
+    accepted: ["menghentikan permainan", "ikut membantu", "kerja bakti", "ikut kerja bakti", "berpartisipasi", "peduli"],
+    explanation: "Rio melaksanakan kewajiban sebagai warga masyarakat dengan menghentikan permainannya dan ikut serta dalam kerja bakti membersihkan selokan."
+  },
+  {
+    num: 28,
+    part: "Bagian IV • Isian Singkat",
+    type: "short",
+    text: "Baju Ulee Balang, Kebaya beskap, Baju Cele adalah jenis keragaman ... di Indonesia.",
+    answer: "budaya / pakaian adat",
+    accepted: ["budaya", "pakaian adat", "baju adat", "adat"],
+    explanation: "Pakaian adat daerah seperti Baju Ulee Balang, Kebaya/Beskap, dan Baju Cele merupakan contoh keragaman budaya di Indonesia."
+  },
+  {
+    num: 29,
+    part: "Bagian IV • Isian Singkat",
+    type: "short",
+    text: "Indonesia memiliki banyak suku, bahasa, adat istiadat, dan agama. Walaupun memiliki banyak perbedaan, seluruh rakyat Indonesia tetap satu bangsa. Semboyan yang menggambarkan keadaan tersebut adalah ....",
+    answer: "Bhinneka Tunggal Ika",
+    accepted: ["bhinneka tunggal ika", "bhinneka tunggal ika."],
+    explanation: "Semboyan negara Indonesia adalah Bhinneka Tunggal Ika, yang artinya berbeda-beda tetapi tetap satu jua."
+  },
+  {
+    num: 30,
+    part: "Bagian IV • Isian Singkat",
+    type: "short",
+    text: "Setiap warga negara membutuhkan pelayanan seperti pembuatan KTP, kartu keluarga, dan dokumen kependudukan. Pelayanan tersebut dilakukan oleh instansi yang dibentuk pemerintah untuk melayani masyarakat.
+Lembaga atau instansi yang bertugas memberikan pelayanan tersebut disebut ....",
+    answer: "Dinas Kependudukan dan Pencatatan Sipil (Dukcapil) / lembaga pemerintah",
+    accepted: ["dukcapil", "dinas kependudukan dan pencatatan sipil", "dinas kependudukan", "lembaga pemerintah", "instansi pemerintah", "pemerintah"],
+    explanation: "Pelayanan dokumen kependudukan seperti KTP dan KK dilayani oleh instansi pemerintah, khususnya Dinas Kependudukan dan Pencatatan Sipil (Disdukcapil/Dukcapil)."
+  },
+
+  // Bagian V: Uraian (31-35)
+  {
+    num: 31,
+    part: "Bagian V • Soal Uraian",
+    type: "essay",
+    text: "31. Sebutkan 3 contoh penerapan nilai sila ke-2 "Kemanusiaan yang adil dan beradab" dalam kehidupan sehari-hari!",
+    answer: "Contoh: 1) Menolong teman atau tetangga yang kesusahan/terkena musibah; 2) Bersikap sopan dan santun kepada orang tua, guru, dan sesama; 3) Tidak membeda-bedakan teman saat bermain atau belajar.",
+    keywords: ["tolong", "membantu", "sopan", "santun", "menghormati", "membeda", "musibah", "peduli", "kasih sayang"],
+    explanation: "Sila ke-2 menekankan sikap saling mengasihi, menghormati sesama manusia, bersikap sopan santun, dan membantu yang membutuhkan."
+  },
+  {
+    num: 32,
+    part: "Bagian V • Soal Uraian",
+    type: "essay",
+    text: "32. Setiap siswa memiliki kewajiban menjaga kebersihan kelas. Namun, ada temanmu yang sering membuang sampah sembarangan dan tidak mau melaksanakan piket. Menurutmu, apa akibat jika siswa tidak melaksanakan kewajiban tersebut? Bagaimana sikapmu seharusnya?",
+    answer: "Akibatnya: kelas menjadi kotor, berbau, tidak nyaman untuk belajar, dan mudah timbul penyakit. Sikap seharusnya: menegur atau mengingatkan teman dengan bahasa yang sopan serta mengajak bersama-sama menjaga kebersihan kelas.",
+    keywords: ["kotor", "tidak nyaman", "penyakit", "sampah", "menegur", "mengingatkan", "sopan", "mengajak", "bersih"],
+    explanation: "Mengabaikan piket dan membuang sampah sembarangan membuat ruang kelas kotor dan mengganggu kenyamanan belajar. Kita sebaiknya mengingatkan dengan sopan dan mengajak bekerja sama."
+  },
+  {
+    num: 33,
+    part: "Bagian V • Soal Uraian",
+    type: "essay",
+    text: "33. Indonesia memiliki banyak suku, agama, bahasa daerah, adat istiadat, dan budaya. Kita harus menghargai perbedaan tersebut.
+Sebutkan tiga cara yang dapat kamu lakukan untuk menghargai keragaman di Indonesia!",
+    answer: "Contoh: 1) Tidak mengejek suku, agama, bahasa daerah, atau budaya orang lain; 2) Berteman dengan siapa saja tanpa membedakan asal daerah; 3) Mau mempelajari atau menyaksikan pertunjukan seni dan budaya daerah lain.",
+    keywords: ["tidak mengejek", "menghargai", "menghormati", "berteman", "mempelajari", "budaya", "bahasa", "suku", "agama", "rukun"],
+    explanation: "Menghargai keragaman dapat dilakukan dengan tidak mengejek perbedaan, berteman dengan rukun, dan ikut mengenal budaya daerah lain."
+  },
+  {
+    num: 34,
+    part: "Bagian V • Soal Uraian",
+    type: "essay",
+    text: "34. Sebutkan 3 contoh lembaga kemasyarakatan yang terdapat di desa atau kelurahanmu!",
+    answer: "Contoh: 1) RT (Rukun Tetangga); 2) RW (Rukun Warga); 3) PKK (Pemberdayaan Kesejahteraan Keluarga) / Karang Taruna / Posyandu / LPM.",
+    keywords: ["rt", "rw", "pkk", "karang taruna", "posyandu", "lpm"],
+    explanation: "Contoh lembaga kemasyarakatan di tingkat desa/kelurahan antara lain RT, RW, PKK, Karang Taruna, dan Posyandu."
+  },
+  {
+    num: 35,
+    part: "Bagian V • Soal Uraian",
+    type: "essay",
+    text: "35. Sebutkan hak dan kewajiban siswa di perpustakaan sekolah!",
+    answer: "Hak siswa: meminjam buku sesuai aturan, membaca buku dengan nyaman, dan mendapatkan bantuan dari petugas perpustakaan. Kewajiban siswa: menjaga ketenangan/tidak berisik, merawat buku agar tidak rusak/robek, dan mengembalikan buku tepat waktu.",
+    keywords: ["meminjam", "membaca", "tenang", "merawat", "menjaga", "mengembalikan", "buku", "petugas", "tertib"],
+    explanation: "Di perpustakaan, siswa berhak meminjam dan membaca buku serta berkewajiban menjaga ketenangan, merawat buku, dan mengembalikannya tepat waktu."
+  }
+];
+
+const MATCH_BANK = [
+  { key: "A", text: "camat" },
+  { key: "B", text: "Sekretaris Desa" },
+  { key: "C", text: "budaya/baju adat" },
+  { key: "D", text: "kewajiban" },
+  { key: "E", text: "dua" }
+];
+
+let student = { name: "", cls: "", absen: "" };
+let currentIdx = 0;
+const state = QUESTIONS.map(() => ({
+  userAnswer: "",
+  checked: false,
+  isCorrect: false
+}));
+
+const setupCard = document.getElementById("setup-card");
+const quizArea = document.getElementById("quiz-area");
+const resultArea = document.getElementById("result-area");
+const identityForm = document.getElementById("identity-form");
+const setupError = document.getElementById("setup-error");
+
+const dispName = document.getElementById("disp-name");
+const dispClass = document.getElementById("disp-class");
+const dispAbsen = document.getElementById("disp-absen");
+const dispAbsenWrap = document.getElementById("disp-absen-wrap");
+
+const navGrid = document.getElementById("nav-grid");
+const progressText = document.getElementById("progress-text");
+const progressFill = document.getElementById("progress-fill");
+const scoreLive = document.getElementById("score-live");
+
+const qSection = document.getElementById("q-section");
+const qText = document.getElementById("q-text");
+const qBank = document.getElementById("q-bank");
+const qInputArea = document.getElementById("q-input-area");
+const qError = document.getElementById("q-error");
+const qFeedback = document.getElementById("q-feedback");
+
+const btnPrev = document.getElementById("btn-prev");
+const btnNext = document.getElementById("btn-next");
+const btnCheck = document.getElementById("btn-check");
+const btnFinish = document.getElementById("btn-finish");
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function evaluateAnswer(q, rawAns) {
+  const ans = normalize(rawAns);
+  if (!ans) return false;
+
+  if (q.type === "mc" || q.type === "bs") {
+    return ans.toUpperCase() === q.answer.toUpperCase();
+  }
+  if (q.type === "match") {
+    const letter = ans.replace(/[^a-z]/gi, "").toUpperCase();
+    return q.accepted.map(x => x.toUpperCase()).includes(letter);
+  }
+  if (q.type === "short") {
+    return q.accepted.some(acc => ans === normalize(acc) || ans.includes(normalize(acc)));
+  }
+  if (q.type === "essay") {
+    const hits = q.keywords.filter(kw => ans.includes(normalize(kw)));
+    return ans.length >= 12 && hits.length >= 1;
+  }
+  return false;
+}
+
+function computeScore() {
+  const correctCount = state.filter(s => s.checked && s.isCorrect).length;
+  const checkedCount = state.filter(s => s.checked).length;
+  const score100 = Math.round((correctCount / QUESTIONS.length) * 100);
+  return { correctCount, checkedCount, score100 };
+}
+
+function renderNav() {
+  navGrid.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-btn";
+    btn.textContent = q.num;
+    if (idx === currentIdx) btn.classList.add("current");
+    else if (state[idx].checked) {
+      btn.classList.add(state[idx].isCorrect ? "done-correct" : "done-wrong");
+    }
+    btn.addEventListener("click", () => {
+      saveCurrentInput();
+      currentIdx = idx;
+      renderQuestion();
+      renderNav();
+    });
+    navGrid.appendChild(btn);
+  });
+}
+
+function renderProgress() {
+  const { correctCount, checkedCount, score100 } = computeScore();
+  progressText.textContent = `Diperiksa: ${checkedCount} dari ${QUESTIONS.length} soal`;
+  progressFill.style.width = `${(checkedCount / QUESTIONS.length) * 100}%`;
+  scoreLive.textContent = `Benar: ${correctCount}/${QUESTIONS.length} (Nilai: ${score100})`;
+}
+
+function saveCurrentInput() {
+  const q = QUESTIONS[currentIdx];
+  const st = state[currentIdx];
+  if (q.type === "mc" || q.type === "bs") {
+    const checkedRadio = qInputArea.querySelector('input[type="radio"]:checked');
+    if (checkedRadio) st.userAnswer = checkedRadio.value;
+  } else if (q.type === "match") {
+    const sel = qInputArea.querySelector("select");
+    if (sel) st.userAnswer = sel.value;
+  } else if (q.type === "short") {
+    const inp = qInputArea.querySelector("input[type='text']");
+    if (inp) st.userAnswer = inp.value;
+  } else if (q.type === "essay") {
+    const ta = qInputArea.querySelector("textarea");
+    if (ta) st.userAnswer = ta.value;
+  }
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  const st = state[currentIdx];
+
+  qError.classList.add("hidden");
+  qFeedback.classList.add("hidden");
+  qFeedback.className = "feedback hidden";
+
+  qSection.textContent = `${q.part} • Soal No. ${q.num} dari ${QUESTIONS.length}`;
+  qText.textContent = q.type === "mc" || q.type === "bs" || q.type === "match"
+    ? `${q.num}. ${q.text}`
+    : q.text;
+
+  if (q.type === "match") {
+    qBank.classList.remove("hidden");
+    qBank.innerHTML = "<strong>Pilihan Jawaban di Kotak:</strong>" +
+      `<div class="bank-list">${MATCH_BANK.map(item => `<div><strong>${item.key}.</strong> ${item.text}</div>`).join("")}</div>`;
+  } else {
+    qBank.classList.add("hidden");
+    qBank.innerHTML = "";
+  }
+
+  qInputArea.innerHTML = "";
+
+  if (q.type === "mc" || q.type === "bs") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    q.options.forEach(opt => {
+      const lbl = document.createElement("label");
+      lbl.className = "option-item";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `q_${q.num}`;
+      radio.value = opt.key;
+      if (st.userAnswer === opt.key) radio.checked = true;
+      radio.addEventListener("change", () => {
+        st.userAnswer = opt.key;
+      });
+      const span = document.createElement("span");
+      span.textContent = opt.label;
+      lbl.appendChild(radio);
+      lbl.appendChild(span);
+      list.appendChild(lbl);
+    });
+    qInputArea.appendChild(list);
+  } else if (q.type === "match") {
+    const grp = document.createElement("div");
+    grp.className = "form-group";
+    grp.innerHTML = `<label for="match-select">Pilih huruf jawaban (A–E):</label>`;
+    const sel = document.createElement("select");
+    sel.id = "match-select";
+    sel.innerHTML = `<option value="">-- Pilih Huruf --</option>` +
+      MATCH_BANK.map(item => `<option value="${item.key}" ${st.userAnswer === item.key ? "selected" : ""}>${item.key} (${item.text})</option>`).join("");
+    sel.addEventListener("change", () => {
+      st.userAnswer = sel.value;
+    });
+    grp.appendChild(sel);
+    qInputArea.appendChild(grp);
+  } else if (q.type === "short") {
+    const grp = document.createElement("div");
+    grp.className = "form-group";
+    grp.innerHTML = `<label for="short-input">Tuliskan jawabanmu:</label>`;
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "short-input";
+    inp.placeholder = "Ketik jawaban di sini...";
+    inp.value = st.userAnswer;
+    inp.addEventListener("input", () => {
+      st.userAnswer = inp.value;
+    });
+    grp.appendChild(inp);
+    qInputArea.appendChild(grp);
+  } else if (q.type === "essay") {
+    const grp = document.createElement("div");
+    grp.className = "form-group";
+    grp.innerHTML = `<label for="essay-input">Tuliskan uraian jawabanmu dengan jelas:</label>`;
+    const ta = document.createElement("textarea");
+    ta.id = "essay-input";
+    ta.rows = 4;
+    ta.placeholder = "Tuliskan jawaban lengkapmu di sini...";
+    ta.value = st.userAnswer;
+    ta.addEventListener("input", () => {
+      st.userAnswer = ta.value;
+    });
+    grp.appendChild(ta);
+    qInputArea.appendChild(grp);
+  }
+
+  if (st.checked) {
+    showFeedback(q, st);
+  }
+
+  btnPrev.disabled = currentIdx === 0;
+  btnNext.disabled = currentIdx === QUESTIONS.length - 1;
+  renderProgress();
+}
+
+function showFeedback(q, st) {
+  qFeedback.classList.remove("hidden");
+  if (st.isCorrect) {
+    qFeedback.classList.add("correct");
+    qFeedback.innerHTML =
+      `<strong>Jawaban Tepat!</strong><br>` +
+      `<strong>Kunci / Acuan Jawaban:</strong> ${q.answer}<br>` +
+      `<strong>Pembahasan:</strong> ${q.explanation}`;
+  } else {
+    qFeedback.classList.add("wrong");
+    qFeedback.innerHTML =
+      `<strong>Belum Tepat — Yuk Pelajari Pembahasannya!</strong><br>` +
+      `<strong>Kunci / Acuan Jawaban:</strong> ${q.answer}<br>` +
+      `<strong>Pembahasan:</strong> ${q.explanation}`;
+  }
+}
+
+identityForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const nameVal = document.getElementById("student-name").value.trim();
+  const clsVal = document.getElementById("student-class").value.trim();
+  const absenVal = document.getElementById("student-absen").value.trim();
+
+  if (!nameVal || !clsVal) {
+    setupError.textContent = "Nama lengkap dan kelas wajib diisi sebelum memulai latihan.";
+    setupError.classList.remove("hidden");
+    return;
+  }
+
+  setupError.classList.add("hidden");
+  student = { name: nameVal, cls: clsVal, absen: absenVal };
+
+  dispName.textContent = student.name;
+  dispClass.textContent = student.cls;
+  if (student.absen) {
+    dispAbsen.textContent = student.absen;
+    dispAbsenWrap.classList.remove("hidden");
+  } else {
+    dispAbsenWrap.classList.add("hidden");
+  }
+
+  setupCard.classList.add("hidden");
+  resultArea.classList.add("hidden");
+  quizArea.classList.remove("hidden");
+
+  renderNav();
+  renderQuestion();
+});
+
+document.getElementById("btn-change-identity").addEventListener("click", () => {
+  saveCurrentInput();
+  document.getElementById("student-name").value = student.name;
+  document.getElementById("student-class").value = student.cls;
+  document.getElementById("student-absen").value = student.absen;
+  quizArea.classList.add("hidden");
+  resultArea.classList.add("hidden");
+  setupCard.classList.remove("hidden");
+});
+
+btnPrev.addEventListener("click", () => {
+  saveCurrentInput();
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderQuestion();
+    renderNav();
+  }
+});
+
+btnNext.addEventListener("click", () => {
+  saveCurrentInput();
+  if (currentIdx < QUESTIONS.length - 1) {
+    currentIdx++;
+    renderQuestion();
+    renderNav();
+  }
+});
+
+btnCheck.addEventListener("click", () => {
+  saveCurrentInput();
+  const q = QUESTIONS[currentIdx];
+  const st = state[currentIdx];
+
+  if (!st.userAnswer || !st.userAnswer.trim()) {
+    qError.textContent = "Silakan isi atau pilih jawaban terlebih dahulu sebelum memeriksa.";
+    qError.classList.remove("hidden");
+    return;
+  }
+
+  qError.classList.add("hidden");
+  st.checked = true;
+  st.isCorrect = evaluateAnswer(q, st.userAnswer);
+
+  showFeedback(q, st);
+  renderProgress();
+  renderNav();
+});
+
+btnFinish.addEventListener("click", () => {
+  saveCurrentInput();
+  QUESTIONS.forEach((q, idx) => {
+    if (state[idx].userAnswer && state[idx].userAnswer.trim() && !state[idx].checked) {
+      state[idx].checked = true;
+      state[idx].isCorrect = evaluateAnswer(q, state[idx].userAnswer);
+    }
+  });
+
+  renderResult();
+  quizArea.classList.add("hidden");
+  resultArea.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+function renderResult() {
+  const { correctCount, score100 } = computeScore();
+  const wrongCount = QUESTIONS.length - correctCount;
+
+  document.getElementById("result-identity").innerHTML =
+    `<strong>Nama Siswa:</strong> ${student.name} &nbsp;|&nbsp; ` +
+    `<strong>Kelas:</strong> ${student.cls}` +
+    (student.absen ? ` &nbsp;|&nbsp; <strong>No. Absen:</strong> ${student.absen}` : "");
+
+  document.getElementById("final-score").textContent = `${score100}`;
+  document.getElementById("final-summary").textContent =
+    `Benar: ${correctCount} soal • Belum Benar / Kosong: ${wrongCount} soal • Total: ${QUESTIONS.length} soal`;
+
+  const reviewList = document.getElementById("review-list");
+  reviewList.innerHTML = "<h3 style='margin-bottom:10px;'>Rincian Jawaban &amp; Pembahasan</h3>";
+
+  QUESTIONS.forEach((q, idx) => {
+    const st = state[idx];
+    const ok = st.checked && st.isCorrect;
+    const item = document.createElement("div");
+    item.className = "review-item";
+    item.innerHTML =
+      `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">` +
+      `<strong>Soal No. ${q.num} (${q.part})</strong>` +
+      `<span class="badge ${ok ? "badge-ok" : "badge-no"}">${ok ? "Benar" : "Perlu Diulang"}</span>` +
+      `</div>` +
+      `<div style="margin-bottom:6px; white-space:pre-line;">${q.text}</div>` +
+      `<div style="font-size:0.93rem;"><strong>Jawaban Kamu:</strong> ${st.userAnswer ? st.userAnswer : "<em>Belum dijawab</em>"}</div>` +
+      `<div style="font-size:0.93rem;"><strong>Kunci / Acuan:</strong> ${q.answer}</div>` +
+      `<div style="font-size:0.93rem; color:#374151; margin-top:4px;"><strong>Pembahasan:</strong> ${q.explanation}</div>`;
+    reviewList.appendChild(item);
+  });
+}
+
+document.getElementById("btn-back-quiz").addEventListener("click", () => {
+  resultArea.classList.add("hidden");
+  quizArea.classList.remove("hidden");
+  renderNav();
+  renderQuestion();
+});
+
+document.getElementById("btn-print").addEventListener("click", () => {
+  window.print();
+});
+
+document.getElementById("btn-restart").addEventListener("click", () => {
+  currentIdx = 0;
+  state.forEach(s => {
+    s.userAnswer = "";
+    s.checked = false;
+    s.isCorrect = false;
+  });
+  resultArea.classList.add("hidden");
+  quizArea.classList.remove("hidden");
+  renderNav();
+  renderQuestion();
+});
+</script>
+</body>
+</html>
